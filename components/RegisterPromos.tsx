@@ -1,29 +1,16 @@
 'use client'
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
 
 const ORANGE = '#E85D26'
 const NAVY = '#1a1a2e'
 
-const LAUNCH_PRICE = 100
-const LAUNCH_MONTHS = 6
-const LAUNCH_DEADLINE = new Date('2026-11-01T00:00:00+07:00').getTime()
-const LAUNCH_END_LABEL = '31 October'
-const MONTHLY_PRICE = 50
-const DAYS = 30
-
-function useLaunchOffer() {
-  const [active, setActive] = useState(true)
-  useEffect(() => { setActive(Date.now() < LAUNCH_DEADLINE) }, [])
-  return active
-}
+const PRICE = 100
+const MONTHS = 6
 
 // ─────────────────────────────────────────────────────────
 // 1. Shown ABOVE the registration form
 // ─────────────────────────────────────────────────────────
 export function RegisterPerks() {
-  const launch = useLaunchOffer()
-
   return (
     <div style={{ background: '#fff3ed', borderRadius: '10px', padding: '16px', marginBottom: '24px', border: `1px solid ${ORANGE}33` }}>
       <div style={{ fontWeight: 'bold', color: NAVY, fontSize: '14px', marginBottom: '10px' }}>
@@ -35,16 +22,8 @@ export function RegisterPerks() {
         <li>Message us directly and read replies in your account</li>
       </ul>
       <div style={{ marginTop: '10px', paddingTop: '10px', borderTop: `1px dashed ${ORANGE}55`, fontSize: '13px', color: '#444' }}>
-        {launch ? (
-          <>
-            🎉 <strong style={{ color: ORANGE }}>Launch offer:</strong> see every new job <strong>instantly</strong> for{' '}
-            {LAUNCH_MONTHS} months, just {LAUNCH_PRICE} baht (until {LAUNCH_END_LABEL}).{' '}
-          </>
-        ) : (
-          <>
-            ⭐ <strong style={{ color: ORANGE }}>Supporters</strong> (from {MONTHLY_PRICE} baht / {DAYS} days) see every new job <strong>instantly</strong>.{' '}
-          </>
-        )}
+        ⭐ <strong style={{ color: ORANGE }}>Supporters</strong> see every new job <strong>instantly</strong>,
+        just {PRICE} baht for {MONTHS} months.{' '}
         <Link href="/supporters" style={{ color: ORANGE, fontWeight: 'bold' }}>Learn more</Link>
       </div>
     </div>
@@ -55,7 +34,6 @@ export function RegisterPerks() {
 // 2. Shown on the "Account Created!" success screen
 // ─────────────────────────────────────────────────────────
 export function RegisterSuccessNext({ role }: { role?: string }) {
-  const launch = useLaunchOffer()
   const isJobSeeker = role !== 'employer'
 
   const box: React.CSSProperties = {
@@ -87,12 +65,11 @@ export function RegisterSuccessNext({ role }: { role?: string }) {
 
       <div style={{ ...box, background: '#fff3ed', border: `1px solid ${ORANGE}33` }}>
         <div style={{ fontWeight: 'bold', color: NAVY, fontSize: '15px' }}>
-          {launch ? `🎉 Launch offer: ${LAUNCH_MONTHS} months for ${LAUNCH_PRICE} baht` : "⭐ See jobs the moment they're posted"}
+          ⭐ See jobs the moment they're posted
         </div>
         <div style={{ color: '#555', fontSize: '13px', lineHeight: 1.6, marginTop: '4px' }}>
-          {launch
-            ? <>Become a Supporter and get every new job <strong>instantly</strong> for {LAUNCH_MONTHS} months. Offer ends {LAUNCH_END_LABEL}.</>
-            : <>Supporters (from {MONTHLY_PRICE} baht / {DAYS} days) get every new job <strong>instantly</strong>, so you can contact schools before anyone else.</>}
+          Supporters get every new job <strong>instantly</strong>, so you can contact schools before anyone else.
+          Just <strong>{PRICE} baht for {MONTHS} months</strong>.
         </div>
         <Link href="/supporters" style={{ ...btn, background: ORANGE }}>
           Become a Supporter →

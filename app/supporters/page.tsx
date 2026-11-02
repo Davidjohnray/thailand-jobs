@@ -4,13 +4,8 @@ import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 
 // ── Settings ─────────────────────────────────────────────
-const LAUNCH_PRICE = 100                                                // launch offer: 100 baht for 6 months
-const LAUNCH_MONTHS = 6
-const LAUNCH_DEADLINE = new Date('2026-11-01T00:00:00+07:00').getTime() // offer ends at the end of 31 Oct
-const LAUNCH_END_LABEL = '31 October'
-const MONTHLY_PRICE = 50                                                // regular: 50 baht / 30 days
-const DAYS = 30
-const SIX_MONTH_PRICE = 250                                             // regular: 250 baht / 6 months
+const PRICE = 100          // baht
+const MONTHS = 6           // months of access
 const MONTHLY_GOAL = 4500
 const CONTACT_EMAIL = 'Admin@jobsinthailand.net'
 const FACEBOOK_URL = '' // optional: your Facebook page link, to show a "Message on Facebook" button
@@ -32,8 +27,8 @@ function formatDate(d: string) {
 }
 
 function levelBadge(months: number) {
-  if (months >= 6) return '🥇'
-  if (months >= 3) return '🥈'
+  if (months >= 12) return '🥇'
+  if (months >= 6) return '🥈'
   if (months >= 1) return '🥉'
   return '⭐'
 }
@@ -45,10 +40,8 @@ export default function SupportersPage() {
   const [userEmail, setUserEmail] = useState('')
   const [wall, setWall] = useState<WallEntry[]>([])
   const [raised, setRaised] = useState<number | null>(null)
-  const [launch, setLaunch] = useState(true)
 
   useEffect(() => {
-    setLaunch(Date.now() < LAUNCH_DEADLINE)
     let active = true
 
     const load = async () => {
@@ -88,13 +81,10 @@ export default function SupportersPage() {
   }, [])
 
   const showBank = !!(BANK_NAME && ACCOUNT_NUMBER)
-  const amountText = launch
-    ? `${LAUNCH_PRICE} baht (${LAUNCH_MONTHS} months)`
-    : `${MONTHLY_PRICE} baht (${DAYS} days) or ${SIX_MONTH_PRICE} baht (6 months)`
 
-  const mailBody = launch
-    ? `Hi David,\n\nI'd like the Supporter launch offer: ${LAUNCH_PRICE} baht for ${LAUNCH_MONTHS} months.\n\nMy jobsinthailand.net account email is: ${userEmail || '____'}\n\nThanks!`
-    : `Hi David,\n\nI'd like to become a Supporter:\n[ ] ${MONTHLY_PRICE} baht / ${DAYS} days\n[ ] ${SIX_MONTH_PRICE} baht / 6 months\n\nMy jobsinthailand.net account email is: ${userEmail || '____'}\n\nThanks!`
+  const mailBody =
+    `Hi David,\n\nI'd like to become a Supporter (${PRICE} baht for ${MONTHS} months).\n\n` +
+    `My jobsinthailand.net account email is: ${userEmail || '____'}\n\nThanks!`
 
   const mailto =
     `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Become a Supporter')}` +
@@ -121,40 +111,21 @@ export default function SupportersPage() {
 
         {/* ── HERO ── */}
         <section style={{ ...card, textAlign: 'center', borderTop: `5px solid ${ORANGE}` }}>
-          <div style={{ fontSize: '42px', marginBottom: '8px' }}>{launch ? '🎉' : '⭐'}</div>
+          <div style={{ fontSize: '42px', marginBottom: '8px' }}>⭐</div>
           <h1 style={{ color: NAVY, fontSize: '30px', margin: '0 0 10px' }}>Become a Supporter</h1>
           <p style={{ color: '#555', fontSize: '16px', lineHeight: 1.6, maxWidth: '620px', margin: '0 auto 18px' }}>
             Get every new job the moment it's posted, and help keep jobsinthailand.net free for everyone.
           </p>
 
-          {launch ? (
-            <div style={{ marginBottom: '18px' }}>
-              <div style={{ display: 'inline-block', background: '#FFC83D', color: NAVY, fontWeight: 'bold', fontSize: '13px', padding: '4px 12px', borderRadius: '999px', marginBottom: '10px' }}>
-                🎉 Launch offer — ends {LAUNCH_END_LABEL}
-              </div>
-              <div style={{ fontSize: '30px', fontWeight: 'bold', color: ORANGE }}>
-                {LAUNCH_PRICE} baht{' '}
-                <span style={{ fontSize: '16px', color: '#666', fontWeight: 'normal' }}>for {LAUNCH_MONTHS} months</span>
-              </div>
-              <div style={{ color: '#888', fontSize: '13px', marginTop: '6px' }}>
-                After {LAUNCH_MONTHS} months, renew for {MONTHLY_PRICE} baht / {DAYS} days or {SIX_MONTH_PRICE} baht / 6 months.
-              </div>
+          <div style={{ marginBottom: '18px' }}>
+            <div style={{ fontSize: '30px', fontWeight: 'bold', color: ORANGE }}>
+              {PRICE} baht{' '}
+              <span style={{ fontSize: '16px', color: '#666', fontWeight: 'normal' }}>for {MONTHS} months</span>
             </div>
-          ) : (
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '18px' }}>
-              <div style={{ border: '1px solid #eee', borderRadius: '12px', padding: '14px 20px', minWidth: '160px' }}>
-                <div style={{ fontSize: '26px', fontWeight: 'bold', color: ORANGE }}>{MONTHLY_PRICE} baht</div>
-                <div style={{ color: '#666', fontSize: '14px' }}>{DAYS} days</div>
-              </div>
-              <div style={{ border: `2px solid ${ORANGE}`, borderRadius: '12px', padding: '14px 20px', minWidth: '160px', position: 'relative' }}>
-                <div style={{ position: 'absolute', top: '-11px', left: '50%', transform: 'translateX(-50%)', background: ORANGE, color: 'white', fontSize: '11px', fontWeight: 'bold', padding: '2px 10px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
-                  SAVE 50 BAHT
-                </div>
-                <div style={{ fontSize: '26px', fontWeight: 'bold', color: ORANGE }}>{SIX_MONTH_PRICE} baht</div>
-                <div style={{ color: '#666', fontSize: '14px' }}>6 months</div>
-              </div>
+            <div style={{ color: '#888', fontSize: '13px', marginTop: '6px' }}>
+              That's less than 17 baht a month. Renew any time at the same price.
             </div>
-          )}
+          </div>
 
           {/* Status */}
           {status === 'supporter' && permanent && (
@@ -165,11 +136,9 @@ export default function SupportersPage() {
 
           {status === 'supporter' && !permanent && until && (
             <div style={{ background: '#E8F7EE', color: '#1B7A43', borderRadius: '10px', padding: '14px', fontWeight: 'bold' }}>
-              ✅ You have Supporter access until {formatDate(until)}.
+              ✅ You have Supporter access until {formatDate(until)}. Thank you! 🙏
               <div style={{ fontWeight: 'normal', fontSize: '14px', marginTop: '6px' }}>
-                {launch
-                  ? `Add ${LAUNCH_MONTHS} months for ${LAUNCH_PRICE} baht before ${LAUNCH_END_LABEL}. It starts after your current access ends.`
-                  : 'Renew any time. New time is added after your current end date.'}
+                Renew any time. New time is added after your current end date.
               </div>
             </div>
           )}
@@ -177,7 +146,7 @@ export default function SupportersPage() {
           {(status === 'member' || (status === 'supporter' && !permanent)) && (
             <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '14px' }}>
               <a href={mailto} style={btn}>
-                📧 {launch ? `Get ${LAUNCH_MONTHS} Months for ${LAUNCH_PRICE} Baht` : status === 'supporter' ? 'Renew My Membership' : 'Become a Supporter'}
+                📧 {status === 'supporter' ? 'Renew My Membership' : `Become a Supporter — ${PRICE} Baht`}
               </a>
               {FACEBOOK_URL && <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" style={btnOutline}>💬 Message on Facebook</a>}
             </div>
@@ -244,6 +213,7 @@ export default function SupportersPage() {
             <h2 style={{ color: NAVY, fontSize: '20px', margin: '0 0 12px' }}>⭐ What Supporters get</h2>
             <ul style={{ color: '#444', lineHeight: 1.9, paddingLeft: '20px', margin: 0 }}>
               <li><strong>Instant access to every new job</strong>, so you can contact schools before anyone else</li>
+              <li>Your name on the Supporters wall (optional)</li>
             </ul>
             <div style={{ marginTop: '12px', fontSize: '13px', fontWeight: 'bold', color: ORANGE }}>COMING SOON</div>
             <ul style={{ color: '#666', lineHeight: 1.9, paddingLeft: '20px', margin: '4px 0 0' }}>
@@ -274,14 +244,14 @@ export default function SupportersPage() {
               <div><strong>Bank:</strong> {BANK_NAME}</div>
               {ACCOUNT_NAME && <div><strong>Account name:</strong> {ACCOUNT_NAME}</div>}
               <div><strong>Account number:</strong> {ACCOUNT_NUMBER}</div>
-              <div><strong>Amount:</strong> {amountText}</div>
+              <div><strong>Amount:</strong> {PRICE} baht</div>
             </div>
           )}
 
           <ol style={{ color: '#444', lineHeight: 1.9, paddingLeft: '20px', margin: 0 }}>
             {showBank ? (
               <>
-                <li>Transfer <strong>{amountText}</strong> to the account above.</li>
+                <li>Transfer <strong>{PRICE} baht</strong> to the account above.</li>
                 <li>Email your transfer slip to <a href={mailto} style={{ color: ORANGE, fontWeight: 'bold' }}>{CONTACT_EMAIL}</a> with the email address you use on the site.</li>
                 <li>I'll upgrade your account, usually the same day.</li>
               </>
@@ -289,15 +259,14 @@ export default function SupportersPage() {
               <>
                 <li>Email <a href={mailto} style={{ color: ORANGE, fontWeight: 'bold' }}>{CONTACT_EMAIL}</a>{FACEBOOK_URL ? ' or message me on Facebook' : ''} with the email address you use on the site.</li>
                 <li>I'll reply with the bank details.</li>
-                <li>Send <strong>{amountText}</strong> and reply with your transfer slip.</li>
+                <li>Send <strong>{PRICE} baht</strong> and reply with your transfer slip.</li>
                 <li>I'll upgrade your account, usually the same day.</li>
               </>
             )}
           </ol>
 
           <p style={{ color: '#777', fontSize: '13px', margin: '14px 0 0' }}>
-            {launch && `The launch offer ends on ${LAUNCH_END_LABEL}. `}
-            No automatic payments: if you don't renew, you simply go back to being a free member. Nothing is lost.
+            No automatic payments: when your {MONTHS} months end, you simply go back to being a free member. Nothing is lost.
             If you renew early, the new time is added after your current end date.
           </p>
         </section>
