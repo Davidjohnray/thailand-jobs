@@ -5,24 +5,22 @@ import { supabase } from '../../../src/lib/supabase'
 import HCaptcha from '@hcaptcha/react-hcaptcha'
 
 const thaiProvinces = [
-  'Bangkok', 'Chiang Mai', 'Phuket', 'Pattaya / Chonburi', 'Koh Samui / Surat Thani',
-  'Hua Hin / Prachuap', 'Krabi', 'Rayong', 'Chiang Rai',
-  'Nakhon Ratchasima', 'Khon Kaen', 'Udon Thani', 'Ubon Ratchathani',
-  'Nonthaburi', 'Pathum Thani', 'Samut Prakan', 'Ayutthaya',
-  'Nakhon Pathom', 'Kanchanaburi', 'Lopburi', 'Saraburi',
-  'Phitsanulok', 'Sukhothai', 'Lampang', 'Lamphun', 'Mae Hong Son',
-  'Nan', 'Phayao', 'Phrae', 'Uttaradit', 'Tak',
-  'Mukdahan', 'Nakhon Phanom', 'Sakon Nakhon', 'Nong Khai',
-  'Loei', 'Chaiyaphum', 'Buriram', 'Surin', 'Si Sa Ket',
-  'Yasothon', 'Amnat Charoen', 'Roi Et', 'Maha Sarakham',
-  'Kalasin', 'Nong Bua Lamphu', 'Songkhla', 'Trang', 'Phatthalung',
-  'Satun', 'Yala', 'Narathiwat', 'Nakhon Si Thammarat', 'Phangnga',
-  'Ranong', 'Chumphon', 'Prachuap Khiri Khan', 'Samut Sakhon',
-  'Samut Songkhram', 'Ratchaburi', 'Phetchaburi', 'Suphan Buri',
-  'Sing Buri', 'Ang Thong', 'Chai Nat', 'Nakhon Nayok',
-  'Prachin Buri', 'Sa Kaeo', 'Chanthaburi', 'Trat',
-  'Chachoengsao', 'Nakhon Sawan', 'Uthai Thani', 'Kamphaeng Phet',
-  'Phichit', 'Phetchabun', 'Remote', 'Online', 'Other'
+  'Amnat Charoen', 'Ang Thong', 'Ayutthaya', 'Bangkok', 'Buriram',
+  'Chachoengsao', 'Chai Nat', 'Chaiyaphum', 'Chanthaburi', 'Chiang Mai',
+  'Chiang Rai', 'Chumphon', 'Hua Hin / Prachuap', 'Kalasin', 'Kamphaeng Phet',
+  'Kanchanaburi', 'Khon Kaen', 'Koh Samui / Surat Thani', 'Krabi', 'Lampang',
+  'Lamphun', 'Loei', 'Lopburi', 'Mae Hong Son', 'Maha Sarakham', 'Mukdahan',
+  'Nakhon Nayok', 'Nakhon Pathom', 'Nakhon Phanom', 'Nakhon Ratchasima',
+  'Nakhon Sawan', 'Nakhon Si Thammarat', 'Nan', 'Narathiwat',
+  'Nong Bua Lamphu', 'Nong Khai', 'Nonthaburi', 'Pathum Thani',
+  'Pattaya / Chonburi', 'Phangnga', 'Phatthalung', 'Phayao', 'Phetchabun',
+  'Phetchaburi', 'Phichit', 'Phitsanulok', 'Phrae', 'Phuket', 'Prachin Buri',
+  'Prachuap Khiri Khan', 'Ranong', 'Ratchaburi', 'Rayong', 'Roi Et', 'Sa Kaeo',
+  'Sakon Nakhon', 'Samut Prakan', 'Samut Sakhon', 'Samut Songkhram',
+  'Saraburi', 'Satun', 'Si Sa Ket', 'Sing Buri', 'Songkhla', 'Sukhothai',
+  'Suphan Buri', 'Surin', 'Tak', 'Trang', 'Trat', 'Ubon Ratchathani',
+  'Udon Thani', 'Uthai Thani', 'Uttaradit', 'Yala', 'Yasothon', 'Remote',
+  'Online', 'Other'
 ]
 
 const asianCountries = [
@@ -50,7 +48,7 @@ const teachingCategories = [
   'High School / Matthayom (Grades 10–12)', 'International School (All Levels)',
   'University / Higher Education', 'Adult Classes', 'Business English',
   'IELTS / TOEIC / Exam Prep', 'Online Teaching', 'Private Tutoring',
-  'Language School / ESL Centre', 'Special Needs Education', 'Other',
+  'Language School / ESL Centre', 'English / Summer Camp', 'Special Needs Education', 'Other',
 ]
 
 const otherCategories = [
