@@ -910,6 +910,11 @@ export default function IdiomsBreakingTheIcePage() {
     const { answered, correct } = quizStats(qs.length, i => answers[`${currentPage}-${i}`] === qs[i].answer)
     return (
       <>
+        <div style={{ margin: '0 28px 20px', display: 'flex', justifyContent: 'center' }}>
+          <Link href={COURSE_HREF} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: COLOR, color: 'white', padding: '12px 24px', borderRadius: '12px', fontWeight: 800, fontSize: '15px', textDecoration: 'none', boxShadow: `0 4px 14px ${COLOR}40` }}>
+            📚 Back to all Idioms lessons
+          </Link>
+        </div>
         {renderQuizPage()}
         {answered === qs.length && (
           <div style={{ margin: '0 28px 24px', borderRadius: '18px', overflow: 'hidden', border: `2px solid ${COLOR}` }}>
@@ -927,6 +932,13 @@ export default function IdiomsBreakingTheIcePage() {
                 </div>
               ))}
             </div>
+          </div>
+        )}
+        {answered === qs.length && (
+          <div style={{ margin: '0 28px 24px', display: 'flex', justifyContent: 'center' }}>
+            <Link href={COURSE_HREF} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'white', color: COLOR, border: `2px solid ${COLOR}`, padding: '10px 22px', borderRadius: '12px', fontWeight: 800, fontSize: '14px', textDecoration: 'none' }}>
+              📚 Back to all Idioms lessons
+            </Link>
           </div>
         )}
       </>
