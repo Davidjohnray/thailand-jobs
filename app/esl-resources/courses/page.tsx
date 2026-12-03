@@ -28,6 +28,19 @@ const COURSES = [
     detail: 'From cheek kisses in Mexico City to three-hour lunches in Buenos Aires and the Brazilian jeitinho. This course puts you inside real business situations across Latin America — with scenarios, cultural rules, and key phrases in Spanish and Portuguese.',
     tags: ['10 lessons', 'Interactive', 'Spanish & Portuguese phrases'],
   },
+  {
+    id: 'english-idioms',
+    title: 'English Idioms in Real Life',
+    emoji: '💬',
+    description: 'The idioms native speakers actually use',
+    color: '#7c3aed',
+    gradient: 'linear-gradient(135deg, #2e1065 0%, #7c3aed 100%)',
+    level: 'B1',
+    lessonCount: 10,
+    availableLessons: 1,
+    detail: 'Over 60 idioms native speakers really use, taught through stories, origins and culture. Compare every idiom with Japanese, Chinese, Korean, Spanish, Portuguese and Arabic, check your answers with self-check quizzes, and practise with a teacher or on your own.',
+    tags: ['10 lessons', '60+ idioms', 'Self-check quizzes', 'Your language\'s version'],
+  },
 ]
 
 export default function CoursesHub() {
