@@ -37,7 +37,7 @@ const COURSES = [
     gradient: 'linear-gradient(135deg, #172554 0%, #1d4ed8 100%)',
     level: 'B1',
     lessonCount: 10,
-    availableLessons: 6,
+    availableLessons: 10,
     detail: 'From the firm handshake in New York to 30-minute meetings in Chicago and Canadian politeness in Toronto. Learn how business really works in the USA and Canada — and decode what people say versus what they really mean.',
     tags: ['10 lessons', 'Interactive', 'What they say vs what they mean'],
   },

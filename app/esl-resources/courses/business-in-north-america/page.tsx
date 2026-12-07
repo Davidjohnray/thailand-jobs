@@ -8,10 +8,10 @@ const LESSONS = [
   { id: 'sell-yourself', title: 'Sell Yourself', emoji: '🎤', description: 'Self-promotion, elevator pitches, LinkedIn and résumés', available: true },
   { id: 'the-feedback-sandwich', title: 'The Feedback Sandwich', emoji: '🥪', description: 'How North Americans give and receive criticism', available: true },
   { id: 'the-tipping-point', title: 'The Tipping Point', emoji: '💵', description: 'Tipping, paying the bill and business meals', available: true },
-  { id: 'flat-offices-big-rules', title: 'Flat Offices, Big Rules', emoji: '🏢', description: 'Open offices, HR, workplace rules and hybrid work', available: false },
-  { id: 'hired-and-fired', title: 'Hired and Fired', emoji: '📋', description: 'Job-hopping, notice periods and holidays', available: false },
-  { id: 'canada-is-not-the-usa', title: 'Canada Is Not the USA', emoji: '🍁', description: 'Bilingual Canada, Quebec and the cultural mosaic', available: false },
-  { id: 'dream-big-fail-fast', title: 'Dream Big, Fail Fast', emoji: '🚀', description: 'Startups, failure, immigrant founders and the American Dream', available: false },
+  { id: 'flat-offices-big-rules', title: 'Flat Offices, Big Rules', emoji: '🏢', description: 'Open offices, HR, workplace rules and hybrid work', available: true },
+  { id: 'hired-and-fired', title: 'Hired and Fired', emoji: '📋', description: 'Job-hopping, notice periods and holidays', available: true },
+  { id: 'canada-is-not-the-usa', title: 'Canada Is Not the USA', emoji: '🍁', description: 'Bilingual Canada, Quebec and the cultural mosaic', available: true },
+  { id: 'dream-big-fail-fast', title: 'Dream Big, Fail Fast', emoji: '🚀', description: 'Startups, failure, immigrant founders and the American Dream', available: true },
 ]
 
 const COLOR = '#1d4ed8'
