@@ -9,9 +9,9 @@ const LESSONS = [
   { id: 'under-the-weather', title: 'Under the Weather', emoji: '🤒', description: 'Health — under the weather, on the mend, as right as rain', available: true },
   { id: 'hit-the-books', title: 'Hit the Books', emoji: '📚', description: 'Study and learning — it\'s all Greek to me, pass with flying colours', available: true },
   { id: 'back-to-square-one', title: 'Back to Square One', emoji: '🔁', description: 'Problems and mistakes — drop the ball, the last straw', available: true },
-  { id: 'move-the-goalposts', title: 'Move the Goalposts', emoji: '⚽', description: 'Sport and football — a level playing field, an own goal', available: false },
-  { id: 'head-over-heels', title: 'Head Over Heels', emoji: '💞', description: 'Relationships — see eye to eye, tie the knot, bury the hatchet', available: false },
-  { id: 'once-in-a-blue-moon', title: 'Once in a Blue Moon', emoji: '🔵', description: 'Time — in the nick of time, call it a day, time flies', available: false },
+  { id: 'move-the-goalposts', title: 'Move the Goalposts', emoji: '⚽', description: 'Sport and football — a level playing field, an own goal', available: true },
+  { id: 'head-over-heels', title: 'Head Over Heels', emoji: '💞', description: 'Relationships — see eye to eye, tie the knot, bury the hatchet', available: true },
+  { id: 'once-in-a-blue-moon', title: 'Once in a Blue Moon', emoji: '🔵', description: 'Time — in the nick of time, call it a day, time flies', available: true },
 ]
 
 const COLOR = '#7c3aed'
