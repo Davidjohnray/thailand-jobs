@@ -4,7 +4,7 @@ import Link from 'next/link'
 const LESSONS = [
   { id: 'breaking-the-ice', title: 'Breaking the Ice', emoji: '🧊', description: 'Meeting new people — break the ice, hit it off, small world', available: true },
   { id: 'spill-the-beans', title: 'Spill the Beans', emoji: '🫘', description: 'Food idioms — spill the beans, bread and butter, not my cup of tea', available: true },
-  { id: 'over-the-moon', title: 'Over the Moon', emoji: '🌙', description: 'Happiness and emotions — on cloud nine, down in the dumps', available: false },
+  { id: 'over-the-moon', title: 'Over the Moon', emoji: '🌙', description: 'Happiness and emotions — on cloud nine, down in the dumps', available: true },
   { id: 'costs-an-arm-and-a-leg', title: 'Costs an Arm and a Leg', emoji: '💸', description: 'Money — break the bank, tighten your belt, a rip-off', available: false },
   { id: 'under-the-weather', title: 'Under the Weather', emoji: '🤒', description: 'Health — as right as rain, on the mend, back on my feet', available: false },
   { id: 'hit-the-books', title: 'Hit the Books', emoji: '📚', description: 'Study and learning — learn by heart, pass with flying colours', available: false },
