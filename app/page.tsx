@@ -154,15 +154,6 @@ export default async function Home() {
               </div>
             </Link>
 
-            <a href="/rentals" style={{ textDecoration: 'none' }}>
-              <div style={{ background: 'linear-gradient(135deg, #1a1a2e 0%, #2d1b69 100%)', borderRadius: '12px', padding: '20px', border: '2px solid #E85D26', textAlign: 'center' }}>
-                <div style={{ fontSize: '32px', marginBottom: '8px' }}>🏠</div>
-                <div style={{ color: 'white', fontWeight: 'bold', fontSize: '16px', marginBottom: '4px' }}>Rentals in Thailand</div>
-                <div style={{ color: '#ccc', fontSize: '13px', marginBottom: '12px' }}>Condos, Houses & Villas across Thailand</div>
-                <div style={{ background: '#E85D26', color: 'white', padding: '8px 16px', borderRadius: '6px', fontSize: '13px', fontWeight: 'bold', display: 'inline-block' }}>Browse Properties →</div>
-              </div>
-            </a>
-
             <a href="https://www.facebook.com/share/1AviMhTNzJ/?utm_source=website&utm_medium=mobile_banner&utm_campaign=lucky_cleaning"
               target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
               <div style={{ borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 16px rgba(0,0,0,0.12)' }}>
@@ -241,21 +232,6 @@ export default async function Home() {
             </div>
           </a>
 
-          {/* RENTALS */}
-          <a href="/rentals" style={{ textDecoration: 'none' }}>
-            <div style={{ background: 'linear-gradient(135deg, #1a1a2e 0%, #2d1b69 100%)', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 16px rgba(0,0,0,0.12)', border: '2px solid #E85D26' }}>
-              <div style={{ background: '#E85D26', padding: '10px', textAlign: 'center' }}>
-                <div style={{ color: 'white', fontSize: '11px', fontWeight: 'bold', letterSpacing: '1px', textTransform: 'uppercase' }}>Rentals in Thailand</div>
-              </div>
-              <div style={{ padding: '24px 16px', textAlign: 'center' }}>
-                <div style={{ fontSize: '40px', marginBottom: '10px' }}>🏠</div>
-                <div style={{ color: 'white', fontWeight: 'bold', fontSize: '17px', marginBottom: '6px' }}>Find Your Home</div>
-                <div style={{ color: '#ccc', fontSize: '13px', marginBottom: '16px', lineHeight: '1.5' }}>Condos, houses & villas across Bangkok, Chiang Mai, Phuket & more</div>
-                <div style={{ background: '#E85D26', color: 'white', padding: '8px 16px', borderRadius: '6px', fontSize: '13px', fontWeight: 'bold' }}>Browse Properties →</div>
-              </div>
-            </div>
-          </a>
-
           <div style={{ background: 'white', borderRadius: '12px', border: '2px dashed #ddd', padding: '32px 16px', textAlign: 'center' }}>
             <div style={{ fontSize: '36px', marginBottom: '10px' }}>💊</div>
             <div style={{ fontWeight: 'bold', color: '#888', fontSize: '15px', marginBottom: '6px' }}>Advertise Here</div>
@@ -277,7 +253,6 @@ export default async function Home() {
             { icon: '💻', label: 'Technology', href: '/jobs/other' },
             { icon: '📊', label: 'Finance', href: '/jobs/other' },
             { icon: '🌍', label: 'Tourism', href: '/jobs/other' },
-            { icon: '🏠', label: 'Rentals', href: '/rentals' },
           ].map((cat) => (
             <Link href={cat.href} key={cat.label} style={{ textDecoration: 'none' }}>
               <div style={{ background: 'white', border: '1px solid #eee', borderRadius: '12px', padding: '20px 24px', minWidth: '130px', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
@@ -336,7 +311,6 @@ export default async function Home() {
           <div style={{ marginBottom: '12px' }}>
             <Link href="/jobs/teaching" style={{ color: '#888', textDecoration: 'none', margin: '0 12px', fontSize: '14px' }}>Teaching Jobs</Link>
             <Link href="/jobs/other" style={{ color: '#888', textDecoration: 'none', margin: '0 12px', fontSize: '14px' }}>Other Jobs</Link>
-            <Link href="/rentals" style={{ color: '#888', textDecoration: 'none', margin: '0 12px', fontSize: '14px' }}>Rentals</Link>
             <Link href="/employers" style={{ color: '#888', textDecoration: 'none', margin: '0 12px', fontSize: '14px' }}>Post a Job</Link>
             <Link href="/contact" style={{ color: '#888', textDecoration: 'none', margin: '0 12px', fontSize: '14px' }}>Contact</Link>
           </div>
